@@ -1,0 +1,8 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: MicrosservicosUdemy
+greeting-service:
+  greeting: "Ola"
+  default-value: "Mundo!"
