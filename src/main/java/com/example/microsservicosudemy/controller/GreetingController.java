@@ -3,6 +3,7 @@ package com.example.microsservicosudemy.controller;
 import com.example.microsservicosudemy.config.GreetingConfiguration;
 import com.example.microsservicosudemy.model.Greeting;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,7 +23,7 @@ public class GreetingController {
     @RequestMapping("/greeting")
     public Greeting greeting(@RequestParam(value = "name", defaultValue = "")String name){
 
-        if (name.isEmpty()) name = configuration.defaultValue();
-        return  new Greeting(counter.incrementAndGet(), String.format(template, configuration.greeting(), name));
+        if (name.isEmpty()) name = configuration.getDefaultValue();
+        return  new Greeting(counter.incrementAndGet(), String.format(template, configuration.getGreeting(), name));
     }
 }

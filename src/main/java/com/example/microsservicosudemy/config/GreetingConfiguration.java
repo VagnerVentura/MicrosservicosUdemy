@@ -1,6 +1,18 @@
 package com.example.microsservicosudemy.config;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 @ConfigurationProperties("greeting-service")
-public record GreetingConfiguration(String greeting, String defaultValue){}
+@RefreshScope
+public class GreetingConfiguration{
+    private String greeting;
+    private String defaultValue;
+
+}

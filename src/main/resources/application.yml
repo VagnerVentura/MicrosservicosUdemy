@@ -3,6 +3,17 @@ server:
 spring:
   application:
     name: MicrosservicosUdemy
-greeting-service:
-  greeting: "Ola"
-  default-value: "Mundo!"
+  config:
+    import: optional:configserver:http://localhost:8888/
+  cloud:
+    config:
+      profile: it
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - '*'
+#greeting-service:
+#  greeting: "Ola"
+#  default-value: "Mundo!"
